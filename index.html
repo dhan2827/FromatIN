@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FormatIn — Rapikan Skripsi &amp; Makalah Secara Otomatis</title>
+  <!-- Favicon SVG (Warna senada dengan logo FormatIn #3B5B6E) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233B5B6E'/%3E%3Cpath d='M16 20h32M16 32h20M16 44h28' stroke='white' stroke-width='5.5' stroke-linecap='round'/%3E%3C/svg%3E" />
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -464,8 +466,25 @@
     </div>
   </footer>
 
-  <!-- Interaksi Dropzone, Preview File & Pembacaan Panduan PDF -->
+  <!-- Interaksi Dropzone, Preview File, Pembacaan Panduan PDF & Clean URL -->
   <script>
+    // Bersihkan buntut #mulai, #fitur, dll dari address bar saat link diklik
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+          history.replaceState(null, '', window.location.pathname);
+        }
+      });
+    });
+
+    // Kalau user keburu masuk lewat URL ber-#hash, bersihkan juga
+    if (window.location.hash) {
+      history.replaceState(null, '', window.location.pathname);
+    }
+
     function formatUkuran(bytes) {
       if (bytes < 1024) return bytes + ' B';
       if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
