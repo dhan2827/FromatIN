@@ -1,0 +1,9 @@
+.env
+__pycache__/
+venv/
+temp_uploads/
+temp_outputs/
+*.pyc
+contoh_berantakan.docx
+hasil_rapi*.docx
+panduan_kampus.pdf
