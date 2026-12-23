@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FormatIn — Perapi Dokumen Skripsi &amp; KTI Otomatis Berbasis AI</title>
+  <title>FormatIn — Rapikan Skripsi &amp; Makalah Secara Otomatis</title>
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,11 +55,11 @@
 
       <!-- Navigation Links (Desktop) -->
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-textMuted">
-        <a href="#cara-kerja" class="hover:text-accent transition-colors">Cara Kerja</a>
+        <a href="#cara-kerja" class="hover:text-accent transition-colors">Cara Pakai</a>
         <a href="#fitur" class="hover:text-accent transition-colors">Apa yang Dirapikan</a>
-        <a href="#kenapa" class="hover:text-accent transition-colors">Keunggulan</a>
+        <a href="#kenapa" class="hover:text-accent transition-colors">Kenapa FormatIn</a>
         <a href="#mulai" class="px-4 py-2 rounded-lg bg-accent text-white hover:bg-accentHover transition-colors shadow-sm">
-          Mulai Rapihin
+          Mulai Rapikan
         </a>
       </nav>
 
@@ -67,7 +67,7 @@
       <div class="flex items-center gap-2">
         <span class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-medium text-accent bg-accentSoft border border-accent/15 px-2.5 sm:px-3 py-1 rounded-full">
           <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
-          MVP &bull; Beta
+          Gratis &bull; Beta
         </span>
       </div>
     </div>
@@ -82,13 +82,13 @@
         <div class="lg:col-span-7 bg-surface border border-borderLight rounded-2xl p-5 sm:p-7 shadow-card flex flex-col justify-between">
           <div class="mb-5">
             <span class="inline-block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-accent bg-accentSoft px-3 py-1 rounded-full mb-2.5">
-              Asisten Tata Tulis Berbasis AI
+              Bantu Tugas &amp; Skripsi Lebih Cepat
             </span>
             <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold text-textMain tracking-tight leading-snug mb-2">
-              Rapihin Skripsi &amp; KTI Sesuai Panduan Kampus
+              Rapikan Makalah &amp; Skripsi Kamu dalam Hitungan Detik
             </h1>
             <p class="text-xs sm:text-sm text-textMuted leading-relaxed">
-              Unggah dokumen Word mentahmu. AI membaca struktur tulisan dan merapikan margin, font, spasi, hingga heading secara otomatis tanpa mengubah isi teks.
+              Nggak perlu pusing atur margin, jenis huruf, spasi, dan judul bab satu-satu di Word. Cukup unggah dokumenmu — FormatIn yang merapikan sampai siap dikumpul tanpa mengubah isi tulisanmu.
             </p>
           </div>
 
@@ -100,9 +100,9 @@
               <div>
                 <div class="flex items-center justify-between mb-1.5">
                   <label for="file_docx" class="text-xs sm:text-sm font-semibold text-textMain">
-                    1. Dokumen Skripsi / KTI
+                    1. Dokumen Kamu yang Mau Dirapikan
                   </label>
-                  <span class="text-[11px] font-medium text-accent bg-accentSoft px-2 py-0.5 rounded">Wajib (.docx)</span>
+                  <span class="text-[11px] font-medium text-accent bg-accentSoft px-2 py-0.5 rounded">Wajib (Word)</span>
                 </div>
 
                 <div class="relative">
@@ -115,8 +115,8 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                       </svg>
                     </div>
-                    <span class="text-xs sm:text-sm font-semibold text-accent">Pilih file .docx atau seret ke sini</span>
-                    <span class="text-[11px] sm:text-xs text-textMuted mt-0.5">Hanya file Microsoft Word (.docx)</span>
+                    <span class="text-xs sm:text-sm font-semibold text-accent">Pilih file Word atau seret ke sini</span>
+                    <span class="text-[11px] sm:text-xs text-textMuted mt-0.5">Mendukung file Microsoft Word (.docx)</span>
                   </label>
 
                   <!-- Tampilan preview (sesudah upload) -->
@@ -124,7 +124,7 @@
                     <div class="flex items-center gap-3 min-w-0">
                       <div class="w-11 h-11 rounded-lg bg-[#2B579A] text-white flex flex-col items-center justify-center shrink-0 shadow-sm">
                         <span class="text-sm font-bold leading-none">W</span>
-                        <span class="text-[8px] font-medium opacity-85 mt-0.5">DOCX</span>
+                        <span class="text-[8px] font-medium opacity-85 mt-0.5">WORD</span>
                       </div>
                       <div class="min-w-0">
                         <div id="docx-filename" class="text-xs sm:text-sm font-semibold text-textMain truncate"></div>
@@ -149,9 +149,9 @@
               <div>
                 <div class="flex items-center justify-between mb-1.5">
                   <label for="file_pdf" class="text-xs sm:text-sm font-semibold text-textMain">
-                    2. Panduan Kampus
+                    2. Buku Panduan Kampus
                   </label>
-                  <span class="text-[11px] font-medium text-textMuted bg-bgBase border border-borderLight px-2 py-0.5 rounded">Opsional (.pdf)</span>
+                  <span class="text-[11px] font-medium text-textMuted bg-bgBase border border-borderLight px-2 py-0.5 rounded">Opsional (PDF)</span>
                 </div>
 
                 <div class="relative">
@@ -164,8 +164,8 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                       </svg>
                     </div>
-                    <span class="text-xs sm:text-sm font-semibold text-textMain group-hover:text-accent transition-colors">Unggah buku panduan kampus (.pdf)</span>
-                    <span class="text-[11px] sm:text-xs text-textMuted mt-0.5">AI mengekstrak aturan margin, font, spasi, dan heading otomatis</span>
+                    <span class="text-xs sm:text-sm font-semibold text-textMain group-hover:text-accent transition-colors">Unggah buku panduan kampus (PDF)</span>
+                    <span class="text-[11px] sm:text-xs text-textMuted mt-0.5">Biar margin, ukuran kertas, dan spasi otomatis ikut aturan kampusmu</span>
                   </label>
 
                   <!-- Tampilan preview (sesudah upload) -->
@@ -196,65 +196,65 @@
                 </div>
 
                 <p class="text-[11px] sm:text-xs text-textMuted mt-1.5">
-                  Kosongkan jika ingin memakai <strong>Standar Default Aktif</strong> di panel samping.
+                  Kalau nggak punya file panduan, kosongkan saja — otomatis pakai <strong>Pengaturan Standar</strong> di sebelah.
                 </p>
               </div>
             </div>
 
             <!-- Submit Button -->
-            <button type="submit"
+            <button type="submit" id="submitBtn"
               class="w-full py-3 sm:py-3.5 px-5 rounded-xl bg-accent hover:bg-accentHover text-white font-semibold text-sm sm:text-base shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 mt-2">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
               </svg>
-              Rapihin &amp; Unduh .docx
+              <span id="submitBtnText">Rapikan Dokumen Saya</span>
             </button>
           </form>
         </div>
 
-        <!-- Kolom Kanan: Kartu Standar Default Aktif (Editable + Auto-Fill dari PDF) -->
+        <!-- Kolom Kanan: Kartu Pengaturan Standar (Editable + Auto-Fill dari PDF) -->
         <aside class="lg:col-span-5 bg-surface border border-borderLight rounded-2xl p-5 sm:p-7 shadow-soft flex flex-col gap-5">
           <div>
             <div class="flex items-start justify-between gap-3 mb-4">
               <div>
-                <h2 class="text-base sm:text-lg font-bold text-textMain">Standar Default Aktif</h2>
+                <h2 class="text-base sm:text-lg font-bold text-textMain">Pengaturan Format</h2>
                 <p class="text-xs sm:text-sm text-textMuted mt-1">
-                  Otomatis menyesuaikan saat kamu mengunggah PDF panduan kampus. Bisa diedit manual.
+                  Otomatis terisi kalau kamu unggah panduan kampus. Kamu juga bisa ubah angkanya sendiri.
                 </p>
               </div>
               <span class="shrink-0 inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-medium text-successText bg-successBg px-2.5 py-1 rounded-full">
                 <span class="w-1.5 h-1.5 rounded-full bg-successText"></span>
-                Aktif
+                Siap
               </span>
             </div>
 
             <div id="status-ekstrak" class="hidden mb-3 text-xs font-medium px-3 py-2 rounded-lg bg-accentSoft text-accent">
-              AI sedang membaca PDF panduan kampus...
+              Lagi membaca buku panduan kampus kamu, tunggu sebentar ya...
             </div>
 
             <div class="grid grid-cols-2 gap-2.5">
               <div class="bg-bgBase border border-borderLight rounded-xl p-2.5">
-                <label class="block text-[11px] font-medium text-textMuted mb-1">Margin Atas (cm)</label>
+                <label class="block text-[11px] font-medium text-textMuted mb-1">Batas Atas (cm)</label>
                 <input type="number" step="0.1" id="cfg-m-top" value="4.0" class="w-full bg-surface border border-borderLight rounded-lg px-2 py-1 text-sm font-semibold text-textMain focus:outline-none focus:border-accent" />
               </div>
               <div class="bg-bgBase border border-borderLight rounded-xl p-2.5">
-                <label class="block text-[11px] font-medium text-textMuted mb-1">Margin Bawah (cm)</label>
+                <label class="block text-[11px] font-medium text-textMuted mb-1">Batas Bawah (cm)</label>
                 <input type="number" step="0.1" id="cfg-m-bottom" value="3.0" class="w-full bg-surface border border-borderLight rounded-lg px-2 py-1 text-sm font-semibold text-textMain focus:outline-none focus:border-accent" />
               </div>
               <div class="bg-bgBase border border-borderLight rounded-xl p-2.5">
-                <label class="block text-[11px] font-medium text-textMuted mb-1">Margin Kiri (cm)</label>
+                <label class="block text-[11px] font-medium text-textMuted mb-1">Batas Kiri (cm)</label>
                 <input type="number" step="0.1" id="cfg-m-left" value="4.0" class="w-full bg-surface border border-borderLight rounded-lg px-2 py-1 text-sm font-semibold text-textMain focus:outline-none focus:border-accent" />
               </div>
               <div class="bg-bgBase border border-borderLight rounded-xl p-2.5">
-                <label class="block text-[11px] font-medium text-textMuted mb-1">Margin Kanan (cm)</label>
+                <label class="block text-[11px] font-medium text-textMuted mb-1">Batas Kanan (cm)</label>
                 <input type="number" step="0.1" id="cfg-m-right" value="3.0" class="w-full bg-surface border border-borderLight rounded-lg px-2 py-1 text-sm font-semibold text-textMain focus:outline-none focus:border-accent" />
               </div>
               <div class="bg-bgBase border border-borderLight rounded-xl p-2.5">
-                <label class="block text-[11px] font-medium text-textMuted mb-1">Font Utama</label>
+                <label class="block text-[11px] font-medium text-textMuted mb-1">Jenis Huruf</label>
                 <input type="text" id="cfg-font" value="Times New Roman" class="w-full bg-surface border border-borderLight rounded-lg px-2 py-1 text-sm font-semibold text-textMain focus:outline-none focus:border-accent" />
               </div>
               <div class="bg-bgBase border border-borderLight rounded-xl p-2.5">
-                <label class="block text-[11px] font-medium text-textMuted mb-1">Ukuran Font (pt)</label>
+                <label class="block text-[11px] font-medium text-textMuted mb-1">Ukuran Huruf</label>
                 <input type="number" id="cfg-size" value="12" class="w-full bg-surface border border-borderLight rounded-lg px-2 py-1 text-sm font-semibold text-textMain focus:outline-none focus:border-accent" />
               </div>
               <div class="bg-bgBase border border-borderLight rounded-xl p-2.5">
@@ -262,38 +262,38 @@
                 <input type="number" step="0.1" id="cfg-spasi" value="1.5" class="w-full bg-surface border border-borderLight rounded-lg px-2 py-1 text-sm font-semibold text-textMain focus:outline-none focus:border-accent" />
               </div>
               <div class="bg-bgBase border border-borderLight rounded-xl p-2.5">
-                <label class="block text-[11px] font-medium text-textMuted mb-1">Indent Paragraf (cm)</label>
+                <label class="block text-[11px] font-medium text-textMuted mb-1">Jarak Awal Paragraf (cm)</label>
                 <input type="number" step="0.01" id="cfg-indent" value="1.27" class="w-full bg-surface border border-borderLight rounded-lg px-2 py-1 text-sm font-semibold text-textMain focus:outline-none focus:border-accent" />
               </div>
             </div>
           </div>
 
           <div class="border-t border-borderLight pt-5">
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-textMuted mb-3.5">Yang Dikerjakan Otomatis</h3>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-textMuted mb-3.5">Yang Otomatis Beres</h3>
             <ul class="space-y-3">
               <li class="flex items-start gap-2.5 text-xs sm:text-sm text-textMain">
                 <span class="mt-0.5 w-5 h-5 rounded-full bg-accentSoft text-accent flex items-center justify-center shrink-0">
                   <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                 </span>
-                <span>Memetakan <strong>built-in Heading 1, 2, 3</strong> bawaan Microsoft Word</span>
+                <span>Judul bab &amp; subbab langsung rapi pakai <strong>gaya judul resmi Word</strong></span>
               </li>
               <li class="flex items-start gap-2.5 text-xs sm:text-sm text-textMain">
                 <span class="mt-0.5 w-5 h-5 rounded-full bg-accentSoft text-accent flex items-center justify-center shrink-0">
                   <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                 </span>
-                <span>Struktur siap untuk <strong>Daftar Isi otomatis</strong></span>
+                <span>Langsung siap dipakai bikin <strong>Daftar Isi otomatis</strong></span>
               </li>
               <li class="flex items-start gap-2.5 text-xs sm:text-sm text-textMain">
                 <span class="mt-0.5 w-5 h-5 rounded-full bg-accentSoft text-accent flex items-center justify-center shrink-0">
                   <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                 </span>
-                <span><strong>Isi teks 100% aman</strong> tidak diubah atau dipotong</span>
+                <span><strong>Isi tulisan 100% aman</strong> — nggak ada kata yang diubah atau dipotong</span>
               </li>
               <li class="flex items-start gap-2.5 text-xs sm:text-sm text-textMain">
                 <span class="mt-0.5 w-5 h-5 rounded-full bg-accentSoft text-accent flex items-center justify-center shrink-0">
                   <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                 </span>
-                <span>Menyelaraskan <strong>jarak antar paragraf &amp; perataan</strong></span>
+                <span>Spasi, batas kertas, dan perataan paragraf langsung <strong>seragam</strong></span>
               </li>
             </ul>
           </div>
@@ -305,40 +305,40 @@
     <section id="cara-kerja" class="bg-surface border-y border-borderLight py-10">
       <div class="w-full mx-auto px-4 sm:px-6 lg:px-10">
         <div class="text-center max-w-2xl mx-auto mb-8">
-          <h2 class="text-xl sm:text-2xl lg:text-3xl font-bold text-textMain tracking-tight mb-2">Cara Kerja FormatIn</h2>
+          <h2 class="text-xl sm:text-2xl lg:text-3xl font-bold text-textMain tracking-tight mb-2">Cara Pakainya Gampang Banget</h2>
           <p class="text-xs sm:text-base text-textMuted">
-            Tiga langkah sederhana dari dokumen berantakan menjadi naskah akademik yang rapi dan siap dikumpulkan.
+            Cuma tiga langkah dari dokumen yang masih berantakan jadi rapi dan siap dikumpulkan.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
           <div class="bg-bgBase border border-borderLight rounded-2xl p-5 sm:p-6 relative">
             <div class="w-9 h-9 rounded-xl bg-accent text-white font-bold text-sm flex items-center justify-center mb-3.5">
-              01
+              1
             </div>
-            <h3 class="text-base font-bold text-textMain mb-1.5">Unggah File</h3>
+            <h3 class="text-base font-bold text-textMain mb-1.5">Unggah Dokumen Kamu</h3>
             <p class="text-xs sm:text-sm text-textMuted leading-relaxed">
-              Masukkan dokumen <code class="text-xs bg-surface border border-borderLight px-1.5 py-0.5 rounded text-accent">.docx</code> mentahmu. Tambahkan <code class="text-xs bg-surface border border-borderLight px-1.5 py-0.5 rounded text-accent">.pdf</code> panduan kampus jika ada aturan khusus yang ingin diikuti.
+              Pilih file Word kamu yang masih berantakan — font campur-campur atau spasi nggak rata, aman semua.
             </p>
           </div>
 
           <div class="bg-bgBase border border-borderLight rounded-2xl p-5 sm:p-6 relative">
             <div class="w-9 h-9 rounded-xl bg-accent text-white font-bold text-sm flex items-center justify-center mb-3.5">
-              02
+              2
             </div>
-            <h3 class="text-base font-bold text-textMain mb-1.5">Analisis Aturan</h3>
+            <h3 class="text-base font-bold text-textMain mb-1.5">Tambah Panduan Kampus (Opsional)</h3>
             <p class="text-xs sm:text-sm text-textMuted leading-relaxed">
-              AI membaca dan mengekstrak aturan margin, spasi, jenis font, dan hierarki bab dari panduan menjadi konfigurasi terstruktur secara otomatis.
+              Punya buku panduan kampus dalam bentuk PDF? Unggah sekalian biar aturannya otomatis disesuaikan. Kalau nggak ada, langsung skip aja.
             </p>
           </div>
 
           <div class="bg-bgBase border border-borderLight rounded-2xl p-5 sm:p-6 relative">
             <div class="w-9 h-9 rounded-xl bg-accent text-white font-bold text-sm flex items-center justify-center mb-3.5">
-              03
+              3
             </div>
             <h3 class="text-base font-bold text-textMain mb-1.5">Unduh Hasil Rapi</h3>
             <p class="text-xs sm:text-sm text-textMuted leading-relaxed">
-              File <code class="text-xs bg-surface border border-borderLight px-1.5 py-0.5 rounded text-accent">.docx</code> diformat ulang menggunakan <strong>python-docx</strong> sehingga tata letak presisi dan siap dibuka di Microsoft Word.
+              Tunggu sebentar, lalu unduh file Word yang sudah tertata rapi dan siap langsung kamu buka atau kumpulkan.
             </p>
           </div>
         </div>
@@ -348,9 +348,9 @@
     <!-- Section Apa Saja yang Dirapikan -->
     <section id="fitur" class="w-full mx-auto px-4 sm:px-6 lg:px-10 py-10">
       <div class="text-center max-w-2xl mx-auto mb-8">
-        <h2 class="text-xl sm:text-2xl lg:text-3xl font-bold text-textMain tracking-tight mb-2">Apa Saja yang Dirapikan FormatIn?</h2>
+        <h2 class="text-xl sm:text-2xl lg:text-3xl font-bold text-textMain tracking-tight mb-2">Apa Saja yang Otomatis Dirapikan?</h2>
         <p class="text-xs sm:text-base text-textMuted">
-          Semua komponen tata tulis penting pada skripsi, KTI, maupun laporan akademik ditangani secara menyeluruh.
+          Hal-hal ribet yang biasanya makan waktu berjam-jam di Word, semuanya diberesin otomatis.
         </p>
       </div>
 
@@ -361,9 +361,9 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4h16v16H4zM8 8h8v8H8z" />
             </svg>
           </div>
-          <h3 class="text-sm sm:text-base font-semibold text-textMain mb-1.5">Ukuran Kertas &amp; Margin</h3>
+          <h3 class="text-sm sm:text-base font-semibold text-textMain mb-1.5">Ukuran Kertas &amp; Batas Tepi</h3>
           <p class="text-xs sm:text-sm text-textMuted leading-relaxed">
-            Menyesuaikan kertas (A4, Letter, F4) serta batas atas, bawah, kiri, dan kanan termasuk ruang jilid secara presisi.
+            Ukuran kertas (seperti A4) dan jarak tepi atas, bawah, kiri, serta kanan langsung rapi termasuk ruang buat jilid.
           </p>
         </div>
 
@@ -373,9 +373,9 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h10M4 18h14" />
             </svg>
           </div>
-          <h3 class="text-sm sm:text-base font-semibold text-textMain mb-1.5">Tipografi &amp; Perataan Teks</h3>
+          <h3 class="text-sm sm:text-base font-semibold text-textMain mb-1.5">Huruf &amp; Kerapian Paragraf</h3>
           <p class="text-xs sm:text-sm text-textMuted leading-relaxed">
-            Menyeragamkan jenis dan ukuran font utama serta perataan paragraf (Justify atau rata kiri) di seluruh bab.
+            Nggak ada lagi huruf campur-campur. Semua tulisan diseragamkan ukuran dan jenisnya, plus otomatis rata kanan-kiri.
           </p>
         </div>
 
@@ -385,9 +385,9 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12M8 12h12M8 17h12M4 7v10" />
             </svg>
           </div>
-          <h3 class="text-sm sm:text-base font-semibold text-textMain mb-1.5">Spasi Baris &amp; Jarak Paragraf</h3>
+          <h3 class="text-sm sm:text-base font-semibold text-textMain mb-1.5">Spasi Baris &amp; Paragraf</h3>
           <p class="text-xs sm:text-sm text-textMuted leading-relaxed">
-            Mengatur line spacing (1.5 / 1.0 / 2.0), indentasi baris pertama, serta jarak sebelum dan sesudah paragraf.
+            Jarak antar baris, awal paragraf yang menjorok ke dalam, serta jarak antar bagian langsung konsisten dari awal sampai akhir.
           </p>
         </div>
 
@@ -397,9 +397,9 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h8m-8 6h16" />
             </svg>
           </div>
-          <h3 class="text-sm sm:text-base font-semibold text-textMain mb-1.5">Hierarki Judul &amp; Daftar Isi</h3>
+          <h3 class="text-sm sm:text-base font-semibold text-textMain mb-1.5">Judul Bab &amp; Daftar Isi</h3>
           <p class="text-xs sm:text-sm text-textMuted leading-relaxed">
-            Menerapkan style Heading 1, 2, dan 3 bawaan Word agar Navigation Pane dan Daftar Isi otomatis langsung siap dipakai.
+            Judul Bab dan subbab otomatis ditandai rapi supaya kamu tinggal klik sekali untuk bikin Daftar Isi otomatis di Word.
           </p>
         </div>
 
@@ -409,21 +409,21 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14" />
             </svg>
           </div>
-          <h3 class="text-sm sm:text-base font-semibold text-textMain mb-1.5">Penomoran Halaman &amp; Section</h3>
+          <h3 class="text-sm sm:text-base font-semibold text-textMain mb-1.5">Halaman Bab Baru</h3>
           <p class="text-xs sm:text-sm text-textMuted leading-relaxed">
-            Mendukung pemisahan aturan penomoran angka Romawi di bagian awal dan angka Arab pada halaman isi bab.
+            Setiap bab baru otomatis dimulai di halaman yang baru dan rapi, jadi nggak numpuk di bagian bawah halaman sebelumnya.
           </p>
         </div>
 
         <div class="bg-surface border border-borderLight rounded-2xl p-5 sm:p-6 shadow-soft hover:border-accent/40 transition-colors">
           <div class="w-10 h-10 rounded-xl bg-accentSoft text-accent flex items-center justify-center mb-3.5">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18M10 3v18M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
           </div>
-          <h3 class="text-sm sm:text-base font-semibold text-textMain mb-1.5">Tabel, Gambar &amp; Daftar Pustaka</h3>
+          <h3 class="text-sm sm:text-base font-semibold text-textMain mb-1.5">Siap Cetak &amp; Kumpul</h3>
           <p class="text-xs sm:text-sm text-textMuted leading-relaxed">
-            Menyiapkan aturan jarak, ukuran huruf, posisi caption, serta format penulisan daftar pustaka agar tetap konsisten.
+            Hasil akhirnya berupa file Word biasa yang tetap bisa kamu edit ulang kapan saja sebelum dikirim ke dosen atau dicetak.
           </p>
         </div>
       </div>
@@ -436,19 +436,19 @@
           <div class="md:pr-6">
             <div class="text-base sm:text-lg font-bold mb-1.5">Isi Tulisan 100% Aman</div>
             <p class="text-xs sm:text-sm text-white/80 leading-relaxed">
-              AI hanya membaca struktur dan aturan tata tulis. Kalimat, data penelitian, dan argumenmu tidak akan dipotong atau diubah.
+              FormatIn cuma merapikan tampilan. Kalimat, data penelitian, dan isi pikiranmu nggak akan diubah atau dipotong sama sekali.
             </p>
           </div>
           <div class="pt-5 md:pt-0 md:px-6">
-            <div class="text-base sm:text-lg font-bold mb-1.5">Fleksibel Semua Kampus</div>
+            <div class="text-base sm:text-lg font-bold mb-1.5">Cocok untuk Semua Kampus</div>
             <p class="text-xs sm:text-sm text-white/80 leading-relaxed">
-              Tidak terpaku pada satu template. Cukup unggah PDF buku pedoman kampusmu dan aturan akan menyesuaikan secara dinamis.
+              Setiap kampus punya aturan sendiri. Cukup unggah buku panduan PDF-nya, dan tampilannya langsung menyesuaikan.
             </p>
           </div>
           <div class="pt-5 md:pt-0 md:pl-6">
-            <div class="text-base sm:text-lg font-bold mb-1.5">Hemat Waktu Revisi Format</div>
+            <div class="text-base sm:text-lg font-bold mb-1.5">Hemat Waktu Revisi</div>
             <p class="text-xs sm:text-sm text-white/80 leading-relaxed">
-              Kurangi pekerjaan repetitif merapikan margin dan heading satu per satu sehingga kamu bisa fokus pada substansi penelitian.
+              Nggak usah lembur cuma gara-gara benerin spasi dan margin. Biar waktumu lebih fokus ke isi tugas dan persiapan sidang.
             </p>
           </div>
         </div>
@@ -459,12 +459,12 @@
   <!-- Footer Minimalis -->
   <footer class="border-t border-borderLight bg-surface py-5">
     <div class="w-full mx-auto px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-xs text-textMuted">
-      <div class="font-medium text-textMain">FormatIn — Asisten Tata Tulis Karya Ilmiah</div>
-      <div>Dibuat untuk mempermudah penyusunan Skripsi, KTI &amp; Laporan Akademik</div>
+      <div class="font-medium text-textMain">FormatIn — Bantu tugas &amp; skripsimu selesai lebih cepat</div>
+      <div>File dokumenmu diproses dengan aman dan tidak dibagikan ke pihak mana pun.</div>
     </div>
   </footer>
 
-  <!-- Interaksi Dropzone, Preview File & Ekstraksi PDF -->
+  <!-- Interaksi Dropzone, Preview File & Pembacaan Panduan PDF -->
   <script>
     function formatUkuran(bytes) {
       if (bytes < 1024) return bytes + ' B';
@@ -522,7 +522,7 @@
       if (!pdfInput.files || !pdfInput.files.length) return;
       statusBox.classList.remove('hidden', 'bg-successBg', 'text-successText');
       statusBox.classList.add('bg-accentSoft', 'text-accent');
-      statusBox.textContent = 'AI sedang membaca PDF panduan kampus...';
+      statusBox.textContent = 'Lagi membaca buku panduan kampus kamu, tunggu sebentar ya...';
 
       const fd = new FormData();
       fd.append('file_pdf', pdfInput.files[0]);
@@ -547,12 +547,12 @@
 
           statusBox.classList.remove('bg-accentSoft', 'text-accent');
           statusBox.classList.add('bg-successBg', 'text-successText');
-          statusBox.textContent = 'Aturan berhasil diekstrak! Silakan koreksi manual jika perlu.';
+          statusBox.textContent = 'Aturan dari panduan sudah terbaca! Kamu tetap bisa ubah kalau ada yang kurang pas.';
         } else {
-          statusBox.textContent = 'Gagal membaca PDF: ' + (data.message || 'coba lagi.');
+          statusBox.textContent = 'Belum berhasil membaca panduan: ' + (data.message || 'coba unggah ulang ya.');
         }
       } catch (err) {
-        statusBox.textContent = 'Gagal terhubung ke server.';
+        statusBox.textContent = 'Koneksi ke server lagi terganggu, coba beberapa saat lagi ya.';
       }
     });
 
@@ -576,6 +576,9 @@
         indent_paragraf_cm: parseFloat(document.getElementById('cfg-indent').value) || 1.27
       };
       document.getElementById('aturan_manual_json').value = JSON.stringify(aturanAktif);
+
+      const btnText = document.getElementById('submitBtnText');
+      if (btnText) btnText.textContent = 'Lagi merapikan dokumen kamu...';
     });
   </script>
 </body>
