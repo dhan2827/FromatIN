@@ -201,6 +201,42 @@
                   Kalau nggak punya file panduan, kosongkan saja — otomatis pakai <strong>Pengaturan Standar</strong> di sebelah.
                 </p>
               </div>
+
+              <!-- Instruksi Khusus (Opsional) -->
+              <div class="pt-1">
+                <div class="flex items-center justify-between mb-1.5">
+                  <label for="instruksi_khusus" class="text-xs sm:text-sm font-semibold text-textMain">
+                    3. Instruksi Khusus (Opsional)
+                  </label>
+                  <span class="text-[11px] font-medium text-textMuted">Bisa dikosongkan</span>
+                </div>
+                <textarea
+                  id="instruksi_khusus"
+                  name="instruksi_khusus"
+                  rows="2"
+                  placeholder="Contoh: Buatkan nomor halaman di tengah bawah, rapikan hanging indent daftar pustaka, dan cek kapitalisasi judul bab..."
+                  class="w-full bg-bgBase/70 border border-borderLight rounded-xl px-3 py-2 text-xs sm:text-sm text-textMain placeholder:text-textMuted/70 focus:outline-none focus:bg-surface focus:border-accent transition-colors resize-none"
+                ></textarea>
+                <!-- Quick tags biar user tinggal klik -->
+                <div class="flex flex-wrap gap-1.5 mt-2">
+                  <button type="button" onclick="tambahInstruksi('Buatkan nomor halaman')"
+                    class="text-[11px] px-2.5 py-1 rounded-full bg-accentSoft text-accent hover:bg-accent hover:text-white transition-colors">
+                    + Nomor halaman
+                  </button>
+                  <button type="button" onclick="tambahInstruksi('Siapkan Daftar Isi otomatis')"
+                    class="text-[11px] px-2.5 py-1 rounded-full bg-accentSoft text-accent hover:bg-accent hover:text-white transition-colors">
+                    + Daftar isi otomatis
+                  </button>
+                  <button type="button" onclick="tambahInstruksi('Rapikan daftar pustaka (hanging indent)')"
+                    class="text-[11px] px-2.5 py-1 rounded-full bg-accentSoft text-accent hover:bg-accent hover:text-white transition-colors">
+                    + Daftar pustaka
+                  </button>
+                  <button type="button" onclick="tambahInstruksi('Perbaiki ejaan &amp; kapitalisasi')"
+                    class="text-[11px] px-2.5 py-1 rounded-full bg-accentSoft text-accent hover:bg-accent hover:text-white transition-colors">
+                    + Cek ejaan &amp; kapital
+                  </button>
+                </div>
+              </div>
             </div>
 
             <!-- Submit Button -->
@@ -300,6 +336,66 @@
             </ul>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <!-- Panel Pratinjau Hasil (Muncul setelah selesai proses) -->
+    <section id="hasil-preview" class="hidden w-full mx-auto px-4 sm:px-6 lg:px-10 pb-10">
+      <div class="bg-surface border border-borderLight rounded-2xl p-5 sm:p-7 shadow-card">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-borderLight pb-4 mb-4">
+          <div class="flex items-start gap-3">
+            <div class="w-11 h-11 rounded-xl bg-successBg text-successText flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-textMain">Dokumen Kamu Sudah Siap!</h3>
+              <p class="text-xs sm:text-sm text-textMuted mt-0.5">
+                Cek dulu ringkasannya sebelum mengunduh, atau proses ulang kalau mau ubah instruksi.
+              </p>
+            </div>
+          </div>
+
+          <!-- Tombol Aksi -->
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <a id="btn-download-hasil" href="#" download
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-accent hover:bg-accentHover text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              Unduh Hasil
+            </a>
+            <button type="button" onclick="prosesUlang()"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-accentSoft hover:bg-accent/15 text-accent text-xs sm:text-sm font-semibold transition-colors">
+              Proses Ulang
+            </button>
+            <button type="button" onclick="hapusHasil()"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-600 text-xs sm:text-sm font-semibold transition-colors">
+              Hapus
+            </button>
+          </div>
+        </div>
+
+        <!-- Info File & Ringkasan Format -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="bg-bgBase border border-borderLight rounded-xl p-3">
+            <div class="text-[11px] font-medium text-textMuted mb-0.5">Nama File Hasil</div>
+            <div id="hasil-nama" class="font-semibold text-textMain truncate">-</div>
+          </div>
+          <div class="bg-bgBase border border-borderLight rounded-xl p-3">
+            <div class="text-[11px] font-medium text-textMuted mb-0.5">Ukuran File</div>
+            <div id="hasil-ukuran" class="font-semibold text-textMain">-</div>
+          </div>
+          <div class="bg-bgBase border border-borderLight rounded-xl p-3">
+            <div class="text-[11px] font-medium text-textMuted mb-0.5">Format Diterapkan</div>
+            <div id="hasil-ringkasan" class="font-semibold text-textMain truncate">-</div>
+          </div>
+        </div>
+        <div id="hasil-instruksi-wrap" class="hidden mt-3 bg-accentSoft/60 border border-accent/15 rounded-xl p-3 text-xs text-textMain">
+          <span class="font-semibold text-accent">Instruksi Khusus:</span>
+          <span id="hasil-instruksi-text"></span>
+        </div>
       </div>
     </section>
 
@@ -466,7 +562,7 @@
     </div>
   </footer>
 
-  <!-- Interaksi Dropzone, Preview File, Pembacaan Panduan PDF & Clean URL -->
+  <!-- Interaksi Dropzone, Preview File, Pembacaan Panduan PDF, Instruksi Khusus, Preview Hasil & Clean URL -->
   <script>
     // Bersihkan buntut #mulai, #fitur, dll dari address bar saat link diklik
     document.querySelectorAll('a[href^="#"]').forEach(link => {
@@ -575,8 +671,39 @@
       }
     });
 
-    // Sebelum form disubmit, sinkronkan nilai editan user ke hidden JSON
-    document.getElementById('uploadForm').addEventListener('submit', () => {
+    let hasilBlobUrl = null;
+
+    function tambahInstruksi(teks) {
+      const ta = document.getElementById('instruksi_khusus');
+      const current = ta.value.trim();
+      if (!current) {
+        ta.value = teks;
+      } else if (!current.toLowerCase().includes(teks.toLowerCase())) {
+        ta.value = current + ', ' + teks;
+      }
+      ta.focus();
+    }
+
+    function prosesUlang() {
+      document.getElementById('mulai').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('instruksi_khusus').focus();
+    }
+
+    function hapusHasil() {
+      if (hasilBlobUrl) {
+        URL.revokeObjectURL(hasilBlobUrl);
+        hasilBlobUrl = null;
+      }
+      document.getElementById('hasil-preview').classList.add('hidden');
+      hapusFile('docx');
+      document.getElementById('instruksi_khusus').value = '';
+      document.getElementById('mulai').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Submit pakai fetch biar muncul pratinjau dulu (nggak langsung auto-download)
+    document.getElementById('uploadForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
       aturanAktif.margin_cm = {
         ...aturanAktif.margin_cm,
         top: parseFloat(document.getElementById('cfg-m-top').value) || 3.0,
@@ -596,8 +723,57 @@
       };
       document.getElementById('aturan_manual_json').value = JSON.stringify(aturanAktif);
 
+      const btn = document.getElementById('submitBtn');
       const btnText = document.getElementById('submitBtnText');
+      const form = e.target;
+      const fd = new FormData(form);
+
+      btn.disabled = true;
+      btn.classList.add('opacity-75', 'cursor-not-allowed');
       if (btnText) btnText.textContent = 'Lagi merapikan dokumen kamu...';
+
+      try {
+        const res = await fetch('/proses', { method: 'POST', body: fd });
+        if (!res.ok) throw new Error('Gagal memproses dokumen (HTTP ' + res.status + ')');
+
+        const blob = await res.blob();
+        if (hasilBlobUrl) URL.revokeObjectURL(hasilBlobUrl);
+        hasilBlobUrl = URL.createObjectURL(blob);
+
+        // Ambil nama file dari header Content-Disposition kalau ada
+        let namaFile = 'Dokumen_Rapi_FormatIn.docx';
+        const disp = res.headers.get('Content-Disposition');
+        if (disp && disp.includes('filename=')) {
+          const match = disp.match(/filename\*?=(?:UTF-8'')?"?([^";]+)"?/i);
+          if (match && match[1]) namaFile = decodeURIComponent(match[1]);
+        }
+
+        document.getElementById('btn-download-hasil').href = hasilBlobUrl;
+        document.getElementById('btn-download-hasil').setAttribute('download', namaFile);
+        document.getElementById('hasil-nama').textContent = namaFile;
+        document.getElementById('hasil-ukuran').textContent = formatUkuran(blob.size);
+        document.getElementById('hasil-ringkasan').textContent =
+          `${aturanAktif.tipografi.font_utama} ${aturanAktif.tipografi.ukuran_font_isi_pt}pt • Spasi ${aturanAktif.spasi_dan_jarak.spasi_isi}`;
+
+        const instruksi = document.getElementById('instruksi_khusus').value.trim();
+        const wrap = document.getElementById('hasil-instruksi-wrap');
+        if (instruksi) {
+          document.getElementById('hasil-instruksi-text').textContent = instruksi;
+          wrap.classList.remove('hidden');
+        } else {
+          wrap.classList.add('hidden');
+        }
+
+        const panel = document.getElementById('hasil-preview');
+        panel.classList.remove('hidden');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (err) {
+        alert('Waduh, gagal merapikan dokumen: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove('opacity-75', 'cursor-not-allowed');
+        if (btnText) btnText.textContent = 'Rapikan Dokumen Saya';
+      }
     });
   </script>
 </body>
