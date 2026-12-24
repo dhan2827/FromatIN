@@ -60,6 +60,56 @@ def parse_instruksi_khusus(teks: str) -> dict:
     }
 
 
+def proses_instruksi_dengan_gemini(instruksi: str, aturan_dasar: dict) -> tuple[dict, dict]:
+    """Gunakan Gemini untuk menerjemahkan instruksi khusus bebas ke opsi_tambahan + update aturan."""
+    opsi = parse_instruksi_khusus(instruksi)
+    if not (instruksi or "").strip():
+        return opsi, aturan_dasar
+
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        return opsi, aturan_dasar
+
+    prompt = f"""
+Kamu adalah parser instruksi pemformatan dokumen Word (.docx).
+Diberikan instruksi bebas dari user dan aturan format saat ini (JSON).
+Ubah instruksi user tersebut menjadi JSON valid SAJA tanpa markdown dengan struktur persis ini:
+{{
+  "opsi_tambahan": {{
+    "nomor_halaman": true/false,
+    "daftar_isi": true/false,
+    "daftar_pustaka": true/false,
+    "kapital_ejaan": true/false
+  }},
+  "aturan": {json.dumps(aturan_dasar)}
+}}
+
+Aturan:
+- Jika user meminta nomor halaman / romawi / angka -> set nomor_halaman: true. Jika menolak -> false.
+- Jika user meminta daftar isi / TOC -> set daftar_isi: true. Jika menolak -> false.
+- Jika user meminta ubah font, ukuran font bab/subbab/isi/tabel/caption, margin, atau spasi -> ubah angkanya di dalam object "aturan".
+- Jika tidak disebut di instruksi, biarkan nilai bawaan dari JSON di atas.
+
+Instruksi user: "{instruksi}"
+"""
+    try:
+        client = genai.Client(api_key=api_key)
+        resp = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=prompt,
+            config=types.GenerateContentConfig(response_mime_type="application/json")
+        )
+        hasil = json.loads(resp.text)
+        if isinstance(hasil.get("opsi_tambahan"), dict):
+            opsi.update(hasil["opsi_tambahan"])
+        if isinstance(hasil.get("aturan"), dict):
+            aturan_dasar = hasil["aturan"]
+    except Exception as e:
+        print(f"Fallback instruksi manual (Gemini error): {e}")
+
+    return opsi, aturan_dasar
+
+
 @app.get("/")
 def read_index():
     index_path = os.path.join(BASE_DIR, "index.html")
@@ -155,7 +205,7 @@ async def proses_dokumen(
             except json.JSONDecodeError:
                 pass
 
-        opsi_tambahan = parse_instruksi_khusus(instruksi_khusus)
+        opsi_tambahan, aturan = proses_instruksi_dengan_gemini(instruksi_khusus, aturan)
 
         rapihin_dokumen(
             input_path=input_path,
