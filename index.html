@@ -12,6 +12,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Preview DOCX di Browser -->
+  <script src="https://unpkg.com/jszip/dist/jszip.min.js"></script>
+  <script src="https://unpkg.com/docx-preview/dist/docx-preview.min.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -214,7 +217,7 @@
                   id="instruksi_khusus"
                   name="instruksi_khusus"
                   rows="2"
-                  placeholder="Contoh: Buatkan nomor halaman di tengah bawah, rapikan hanging indent daftar pustaka, dan cek kapitalisasi judul bab..."
+                  placeholder="Contoh: Buatkan nomor halaman di tengah bawah, siapkan daftar isi otomatis, rapikan daftar pustaka..."
                   class="w-full bg-bgBase/70 border border-borderLight rounded-xl px-3 py-2 text-xs sm:text-sm text-textMain placeholder:text-textMuted/70 focus:outline-none focus:bg-surface focus:border-accent transition-colors resize-none"
                 ></textarea>
                 <!-- Quick tags biar user tinggal klik -->
@@ -352,7 +355,7 @@
             <div>
               <h3 class="text-base sm:text-lg font-bold text-textMain">Dokumen Kamu Sudah Siap!</h3>
               <p class="text-xs sm:text-sm text-textMuted mt-0.5">
-                Cek dulu ringkasannya sebelum mengunduh, atau proses ulang kalau mau ubah instruksi.
+                Cek dulu pratinjau isinya di bawah sebelum mengunduh, atau proses ulang kalau mau ubah instruksi.
               </p>
             </div>
           </div>
@@ -392,9 +395,21 @@
             <div id="hasil-ringkasan" class="font-semibold text-textMain truncate">-</div>
           </div>
         </div>
+
         <div id="hasil-instruksi-wrap" class="hidden mt-3 bg-accentSoft/60 border border-accent/15 rounded-xl p-3 text-xs text-textMain">
           <span class="font-semibold text-accent">Instruksi Khusus:</span>
           <span id="hasil-instruksi-text"></span>
+        </div>
+
+        <!-- Pratinjau Isi Dokumen Asli (Mirip Kertas Word) -->
+        <div class="mt-5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-textMuted">Pratinjau Isi Dokumen</span>
+            <span class="text-[11px] text-textMuted">Tampilan bisa sedikit berbeda dari Microsoft Word asli</span>
+          </div>
+          <div id="docx-viewer-container"
+            class="w-full max-h-[560px] overflow-auto rounded-xl border border-borderLight bg-bgBase p-4 sm:p-6 shadow-inner flex flex-col items-center gap-4">
+          </div>
         </div>
       </div>
     </section>
@@ -562,7 +577,19 @@
     </div>
   </footer>
 
-  <!-- Interaksi Dropzone, Preview File, Pembacaan Panduan PDF, Instruksi Khusus, Preview Hasil & Clean URL -->
+  <!-- Overlay Loading Proses -->
+  <div id="loading-overlay" class="hidden fixed inset-0 z-[100] bg-textMain/45 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-surface border border-borderLight rounded-2xl p-6 sm:p-8 max-w-sm w-full text-center shadow-card">
+      <div class="w-12 h-12 rounded-full border-4 border-accentSoft border-t-accent animate-spin mx-auto mb-4"></div>
+      <h3 class="text-base font-bold text-textMain mb-1">Lagi Merapikan Dokumen Kamu</h3>
+      <p id="loading-step-text" class="text-xs sm:text-sm text-textMuted mb-4">Membaca isi dokumen...</p>
+      <div class="w-full h-2 bg-accentSoft rounded-full overflow-hidden">
+        <div id="loading-progress-bar" class="h-full bg-accent rounded-full transition-all duration-300" style="width: 15%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interaksi Dropzone, Preview File, Pembacaan Panduan PDF, Instruksi Khusus, Preview Hasil, Loading & Clean URL -->
   <script>
     // Bersihkan buntut #mulai, #fitur, dll dari address bar saat link diklik
     document.querySelectorAll('a[href^="#"]').forEach(link => {
@@ -695,12 +722,13 @@
         hasilBlobUrl = null;
       }
       document.getElementById('hasil-preview').classList.add('hidden');
+      document.getElementById('docx-viewer-container').innerHTML = '';
       hapusFile('docx');
       document.getElementById('instruksi_khusus').value = '';
       document.getElementById('mulai').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // Submit pakai fetch biar muncul pratinjau dulu (nggak langsung auto-download)
+    // Submit pakai fetch biar muncul loading bertahap + pratinjau isi kertas Word
     document.getElementById('uploadForm').addEventListener('submit', async (e) => {
       e.preventDefault();
 
@@ -725,22 +753,41 @@
 
       const btn = document.getElementById('submitBtn');
       const btnText = document.getElementById('submitBtnText');
+      const overlay = document.getElementById('loading-overlay');
+      const stepText = document.getElementById('loading-step-text');
+      const bar = document.getElementById('loading-progress-bar');
       const form = e.target;
       const fd = new FormData(form);
 
       btn.disabled = true;
-      btn.classList.add('opacity-75', 'cursor-not-allowed');
       if (btnText) btnText.textContent = 'Lagi merapikan dokumen kamu...';
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+      bar.style.width = '20%';
+      stepText.textContent = 'Membaca isi dokumen Word kamu...';
+
+      const t1 = setTimeout(() => { bar.style.width = '50%'; stepText.textContent = 'Merapikan margin, font & spasi...'; }, 600);
+      const t2 = setTimeout(() => { bar.style.width = '80%'; stepText.textContent = 'Menata judul bab, subbab & instruksi khusus...'; }, 1250);
+      const startTime = Date.now();
 
       try {
         const res = await fetch('/proses', { method: 'POST', body: fd });
         if (!res.ok) throw new Error('Gagal memproses dokumen (HTTP ' + res.status + ')');
 
         const blob = await res.blob();
+
+        // Tahan minimal 1.9 detik biar animasi loading kelihatan mulus & nggak kaget instan
+        const elapsed = Date.now() - startTime;
+        if (elapsed < 1900) {
+          await new Promise(r => setTimeout(r, 1900 - elapsed));
+        }
+
+        bar.style.width = '100%';
+        stepText.textContent = 'Menyiapkan pratinjau dokumen...';
+
         if (hasilBlobUrl) URL.revokeObjectURL(hasilBlobUrl);
         hasilBlobUrl = URL.createObjectURL(blob);
 
-        // Ambil nama file dari header Content-Disposition kalau ada
         let namaFile = 'Dokumen_Rapi_FormatIn.docx';
         const disp = res.headers.get('Content-Disposition');
         if (disp && disp.includes('filename=')) {
@@ -764,14 +811,32 @@
           wrap.classList.add('hidden');
         }
 
+        // Render isi file .docx ke dalam box pratinjau
+        const viewer = document.getElementById('docx-viewer-container');
+        viewer.innerHTML = '';
+        if (window.docx && window.docx.renderAsync) {
+          await window.docx.renderAsync(blob, viewer, null, {
+            className: 'docx',
+            inWrapper: true,
+            ignoreWidth: false,
+            ignoreHeight: false,
+            breakPages: true
+          });
+        } else {
+          viewer.innerHTML = '<p class="text-xs text-textMuted py-6">Pratinjau otomatis tidak tersedia, langsung klik tombol Unduh Hasil untuk membuka di Word.</p>';
+        }
+
         const panel = document.getElementById('hasil-preview');
         panel.classList.remove('hidden');
-        panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } catch (err) {
         alert('Waduh, gagal merapikan dokumen: ' + err.message);
       } finally {
+        clearTimeout(t1);
+        clearTimeout(t2);
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
         btn.disabled = false;
-        btn.classList.remove('opacity-75', 'cursor-not-allowed');
         if (btnText) btnText.textContent = 'Rapikan Dokumen Saya';
       }
     });
