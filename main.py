@@ -2,9 +2,13 @@ import os
 import json
 import uuid
 import shutil
+from io import BytesIO
 from fastapi import FastAPI, File, UploadFile, Form, HTTPException
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.background import BackgroundTasks
+from pypdf import PdfReader
+from google import genai
+from google.genai import types
 
 from formatter import rapihin_dokumen
 
@@ -17,8 +21,22 @@ os.makedirs(UPLOAD_DIR, exist_ok=True)
 DEFAULT_ATURAN = {
     "kertas": {"lebar_cm": 21.0, "tinggi_cm": 29.7},
     "margin_cm": {"top": 4.0, "bottom": 3.0, "left": 4.0, "right": 3.0},
-    "tipografi": {"font_utama": "Times New Roman", "ukuran_font_isi_pt": 12, "perataan_isi": "justify"},
-    "spasi_dan_jarak": {"spasi_isi": 1.5, "spasi_judul_bab_dan_subbab": 1.0, "indent_paragraf_cm": 1.27},
+    "tipografi": {
+        "font_utama": "Times New Roman",
+        "ukuran_font_isi_pt": 12,
+        "ukuran_font_bab_pt": 14,
+        "ukuran_font_subbab_pt": 12,
+        "ukuran_font_caption_pt": 10,
+        "ukuran_font_tabel_pt": 10,
+        "perataan_isi": "justify"
+    },
+    "spasi_dan_jarak": {
+        "spasi_isi": 1.5,
+        "spasi_judul_bab_dan_subbab": 1.0,
+        "spasi_tabel": 1.0,
+        "jarak_bab_ke_subbab_pt": 18,
+        "indent_paragraf_cm": 1.27
+    },
     "judul_bab_dan_subbab": {"bab_posisi": "center"},
 }
 
@@ -35,7 +53,7 @@ def hapus_file_aman(paths: list):
 def parse_instruksi_khusus(teks: str) -> dict:
     ins = (teks or "").lower()
     return {
-        "nomor_halaman": any(k in ins for k in ["nomor halaman", "page number", "penomoran halaman", "no halaman"]),
+        "nomor_halaman": any(k in ins for k in ["nomor halaman", "page number", "penomoran halaman", "no halaman", "romawi"]),
         "daftar_isi": any(k in ins for k in ["daftar isi", "toc", "table of contents"]),
         "daftar_pustaka": True if not ins else ("daftar pustaka" in ins or "hanging" in ins or "referensi" in ins or True),
         "kapital_ejaan": True if not ins else ("kapital" in ins or "ejaan" in ins or "huruf besar" in ins or True),
@@ -52,10 +70,60 @@ def read_index():
 
 @app.post("/ekstrak")
 async def ekstrak_panduan(file_pdf: UploadFile = File(...)):
-    """Endpoint fallback untuk pembacaan panduan kampus PDF."""
+    """Ekstrak aturan format penulisan dari PDF panduan kampus memakai Gemini API."""
     if not file_pdf.filename.lower().endswith(".pdf"):
         return JSONResponse({"status": "error", "message": "File harus berformat PDF."}, status_code=400)
-    return JSONResponse({"status": "ok", "aturan": DEFAULT_ATURAN})
+
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        return JSONResponse(
+            {"status": "error", "message": "GEMINI_API_KEY belum di-set di file .env VPS."},
+            status_code=500
+        )
+
+    try:
+        raw_bytes = await file_pdf.read()
+        reader = PdfReader(BytesIO(raw_bytes))
+        teks_pdf = "\n".join((page.extract_text() or "") for page in reader.pages[:25])
+
+        prompt = f"""
+Ekstrak aturan format penulisan karya ilmiah/skripsi dari teks panduan kampus berikut menjadi JSON valid SAJA tanpa markdown atau penjelasan tambahan.
+Gunakan struktur key persis seperti ini (isi dengan angka default di bawah jika tidak disebutkan di teks):
+{{
+  "kertas": {{"lebar_cm": 21.0, "tinggi_cm": 29.7}},
+  "margin_cm": {{"top": 4.0, "bottom": 3.0, "left": 4.0, "right": 3.0}},
+  "tipografi": {{
+    "font_utama": "Times New Roman",
+    "ukuran_font_isi_pt": 12,
+    "ukuran_font_bab_pt": 14,
+    "ukuran_font_subbab_pt": 12,
+    "ukuran_font_caption_pt": 10,
+    "ukuran_font_tabel_pt": 10,
+    "perataan_isi": "justify"
+  }},
+  "spasi_dan_jarak": {{
+    "spasi_isi": 1.5,
+    "spasi_judul_bab_dan_subbab": 1.0,
+    "spasi_tabel": 1.0,
+    "jarak_bab_ke_subbab_pt": 18,
+    "indent_paragraf_cm": 1.27
+  }},
+  "judul_bab_dan_subbab": {{"bab_posisi": "center"}}
+}}
+
+Teks panduan:
+{teks_pdf[:18000]}
+"""
+        client = genai.Client(api_key=api_key)
+        resp = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=prompt,
+            config=types.GenerateContentConfig(response_mime_type="application/json")
+        )
+        aturan = json.loads(resp.text)
+        return JSONResponse({"status": "ok", "aturan": aturan})
+    except Exception as e:
+        return JSONResponse({"status": "error", "message": str(e)}, status_code=500)
 
 
 @app.post("/proses")
