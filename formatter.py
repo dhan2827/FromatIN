@@ -151,8 +151,9 @@ def sisipkan_field_daftar_isi(
     font_size: int = 12
 ):
     """
-    Menyisipkan field TOC asli Word + daftar judul Bab/Subbab di dalamnya
-    agar langsung kelihatan di pratinjau web maupun sebelum Update Field di Word.
+    Menyisipkan field TOC asli Word dengan TIAP JUDUL DI PARAGRAF TERPISAH
+    agar di pratinjau web maupun sebelum Update Field di MS Word tetap rapi
+    sesuai standar kampus nasional.
     """
     daftar_heading = []
     for p in doc.paragraphs:
@@ -166,9 +167,6 @@ def sisipkan_field_daftar_isi(
             daftar_heading.append((2, txt))
         elif st == "heading 3":
             daftar_heading.append((3, txt))
-
-    new_p = OxmlElement("w:p")
-    paragraph._p.addnext(new_p)
 
     def buat_run(teks=None, fld_type=None, instr=None, bold=False):
         r = OxmlElement("w:r")
@@ -199,22 +197,60 @@ def sisipkan_field_daftar_isi(
             r.append(t)
         return r
 
-    new_p.append(buat_run(fld_type="begin"))
-    new_p.append(buat_run(instr=' TOC \\o "1-3" \\h \\z \\u '))
-    new_p.append(buat_run(fld_type="separate"))
+    def buat_paragraf_toc(left_indent_twips=0, space_after=60):
+        new_p = OxmlElement("w:p")
+        pPr = OxmlElement("w:pPr")
+        spacing = OxmlElement("w:spacing")
+        spacing.set(qn("w:before"), "0")
+        spacing.set(qn("w:after"), str(space_after))
+        spacing.set(qn("w:line"), "276")  # spasi 1.15
+        spacing.set(qn("w:lineRule"), "auto")
+        pPr.append(spacing)
+        ind = OxmlElement("w:ind")
+        ind.set(qn("w:left"), str(left_indent_twips))
+        ind.set(qn("w:firstLine"), "0")
+        pPr.append(ind)
+        new_p.append(pPr)
+        return new_p
 
-    if daftar_heading:
-        for idx, (lvl, judul) in enumerate(daftar_heading):
-            spasi_indent = "    " * (lvl - 1)
-            new_p.append(buat_run(teks=f"{spasi_indent}{judul}", bold=(lvl == 1)))
-            if idx < len(daftar_heading) - 1:
-                br_r = OxmlElement("w:r")
-                br_r.append(OxmlElement("w:br"))
-                new_p.append(br_r)
-    else:
-        new_p.append(buat_run(teks="[Daftar Isi Otomatis - Klik kanan -> Update Field di Word]"))
+    # Titik sisip tepat setelah paragraf judul DAFTAR ISI
+    anchor = paragraph._p
 
-    new_p.append(buat_run(fld_type="end"))
+    def sisip_setelah(el):
+        nonlocal anchor
+        anchor.addnext(el)
+        anchor = el
+
+    if not daftar_heading:
+        p_empty = buat_paragraf_toc()
+        p_empty.append(buat_run(fld_type="begin"))
+        p_empty.append(buat_run(instr=' TOC \\o "1-3" \\h \\z \\u '))
+        p_empty.append(buat_run(fld_type="separate"))
+        p_empty.append(buat_run(teks="[Daftar Isi Otomatis - Klik kanan -> Update Field di Word]"))
+        p_empty.append(buat_run(fld_type="end"))
+        sisip_setelah(p_empty)
+        return
+
+    for idx, (lvl, judul) in enumerate(daftar_heading):
+        indent_twips = (lvl - 1) * 360  # H1=0, H2=0.6cm, H3=1.2cm
+        p_item = buat_paragraf_toc(
+            left_indent_twips=indent_twips,
+            space_after=80 if lvl == 1 else 40
+        )
+
+        # Buka field TOC di paragraf pertama
+        if idx == 0:
+            p_item.append(buat_run(fld_type="begin"))
+            p_item.append(buat_run(instr=' TOC \\o "1-3" \\h \\z \\u '))
+            p_item.append(buat_run(fld_type="separate"))
+
+        p_item.append(buat_run(teks=judul, bold=(lvl == 1)))
+
+        # Tutup field TOC di paragraf terakhir
+        if idx == len(daftar_heading) - 1:
+            p_item.append(buat_run(fld_type="end"))
+
+        sisip_setelah(p_item)
 
 
 def buat_halaman_sampul(
