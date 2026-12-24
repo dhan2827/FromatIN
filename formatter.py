@@ -2,6 +2,7 @@ import re
 from docx import Document
 from docx.shared import Cm, Pt
 from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.section import WD_SECTION_START
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 
@@ -38,35 +39,95 @@ def format_title_case_subbab(teks: str) -> str:
     return " ".join(hasil)
 
 
-def tambah_nomor_halaman(doc: Document, font_nama: str = "Times New Roman", font_size: int = 11):
-    """Menambahkan nomor halaman otomatis (PAGE field asli Word) di tengah bawah."""
-    for section in doc.sections:
-        footer = section.footer
-        p = footer.paragraphs[0] if footer.paragraphs else footer.add_paragraph()
-        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        p.text = ""
+def set_pg_num_type(section, fmt: str = "decimal", start: int = None):
+    """Atur tipe nomor halaman Word: 'lowerRoman' (i, ii, iii) atau 'decimal' (1, 2, 3)."""
+    sectPr = section._sectPr
+    pgNumType = sectPr.find(qn("w:pgNumType"))
+    if pgNumType is None:
+        pgNumType = OxmlElement("w:pgNumType")
+        sectPr.append(pgNumType)
+    pgNumType.set(qn("w:fmt"), fmt)
+    if start is not None:
+        pgNumType.set(qn("w:start"), str(start))
 
-        run = p.add_run()
-        run.font.name = font_nama
-        run.font.size = Pt(font_size)
 
-        fldChar1 = OxmlElement('w:fldChar')
-        fldChar1.set(qn('w:fldCharType'), 'begin')
+def isi_footer_nomor_halaman(section, font_nama: str = "Times New Roman", font_size: int = 11):
+    """Isi footer tengah bawah dengan field PAGE asli Word."""
+    footer = section.footer
+    footer.is_linked_to_previous = False
+    p = footer.paragraphs[0] if footer.paragraphs else footer.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.text = ""
 
-        instrText = OxmlElement('w:instrText')
-        instrText.set(qn('xml:space'), 'preserve')
-        instrText.text = "PAGE"
+    run = p.add_run()
+    run.font.name = font_nama
+    run.font.size = Pt(font_size)
 
-        fldChar2 = OxmlElement('w:fldChar')
-        fldChar2.set(qn('w:fldCharType'), 'separate')
+    fldChar1 = OxmlElement("w:fldChar")
+    fldChar1.set(qn("w:fldCharType"), "begin")
 
-        fldChar3 = OxmlElement('w:fldChar')
-        fldChar3.set(qn('w:fldCharType'), 'end')
+    instrText = OxmlElement("w:instrText")
+    instrText.set(qn("xml:space"), "preserve")
+    instrText.text = " PAGE "
 
-        run._r.append(fldChar1)
-        run._r.append(instrText)
-        run._r.append(fldChar2)
-        run._r.append(fldChar3)
+    fldChar2 = OxmlElement("w:fldChar")
+    fldChar2.set(qn("w:fldCharType"), "separate")
+
+    fldChar3 = OxmlElement("w:fldChar")
+    fldChar3.set(qn("w:fldCharType"), "end")
+
+    run._r.append(fldChar1)
+    run._r.append(instrText)
+    run._r.append(fldChar2)
+    run._r.append(fldChar3)
+
+
+def terapkan_nomor_halaman_romawi_dan_angka(
+    doc: Document,
+    font_nama: str = "Times New Roman",
+    font_size: int = 11
+):
+    """
+    Halaman sebelum BAB I -> Romawi kecil (i, ii, iii) mulai dari i.
+    Mulai BAB I dan seterusnya -> Angka biasa (1, 2, 3) mulai dari 1.
+    """
+    idx_bab1 = None
+    for i, p in enumerate(doc.paragraphs):
+        t = bersihkan_spasi(p.text).upper()
+        if re.match(r"^BAB\s+(I|1)\b", t):
+            idx_bab1 = i
+            break
+
+    # Jika dokumen punya bagian sebelum BAB I, pisahkan section tepat sebelum BAB I
+    if idx_bab1 is not None and idx_bab1 > 0:
+        p_bab1 = doc.paragraphs[idx_bab1]
+        p_bab1.paragraph_format.page_break_before = False
+        new_section = doc.add_section(WD_SECTION_START.NEW_PAGE)
+
+        # Pindahkan sectPr section break ke paragraf tepat sebelum BAB I
+        prev_p = doc.paragraphs[idx_bab1 - 1]
+        pPr = prev_p._p.get_or_add_pPr()
+        pPr.append(doc.sections[0]._sectPr)
+
+        # Salin ukuran kertas & margin ke section baru
+        new_section.page_width = doc.sections[0].page_width
+        new_section.page_height = doc.sections[0].page_height
+        new_section.top_margin = doc.sections[0].top_margin
+        new_section.bottom_margin = doc.sections[0].bottom_margin
+        new_section.left_margin = doc.sections[0].left_margin
+        new_section.right_margin = doc.sections[0].right_margin
+
+        # Section 0 (halaman depan): Romawi kecil (i, ii, iii)
+        set_pg_num_type(doc.sections[0], fmt="lowerRoman", start=1)
+        isi_footer_nomor_halaman(doc.sections[0], font_nama, font_size)
+
+        # Section 1 (BAB I dst): Angka (1, 2, 3)
+        set_pg_num_type(new_section, fmt="decimal", start=1)
+        isi_footer_nomor_halaman(new_section, font_nama, font_size)
+    else:
+        for s in doc.sections:
+            set_pg_num_type(s, fmt="decimal", start=1)
+            isi_footer_nomor_halaman(s, font_nama, font_size)
 
 
 def sisipkan_field_daftar_isi(paragraph, font_nama: str = "Times New Roman", font_size: int = 12):
@@ -74,7 +135,6 @@ def sisipkan_field_daftar_isi(paragraph, font_nama: str = "Times New Roman", fon
     new_p = OxmlElement("w:p")
     paragraph._p.addnext(new_p)
 
-    # Buat run + field TOC
     run_el = OxmlElement("w:r")
     rPr = OxmlElement("w:rPr")
     rFonts = OxmlElement("w:rFonts")
@@ -86,21 +146,21 @@ def sisipkan_field_daftar_isi(paragraph, font_nama: str = "Times New Roman", fon
     rPr.append(sz)
     run_el.append(rPr)
 
-    fldChar1 = OxmlElement('w:fldChar')
-    fldChar1.set(qn('w:fldCharType'), 'begin')
+    fldChar1 = OxmlElement("w:fldChar")
+    fldChar1.set(qn("w:fldCharType"), "begin")
 
-    instrText = OxmlElement('w:instrText')
-    instrText.set(qn('xml:space'), 'preserve')
+    instrText = OxmlElement("w:instrText")
+    instrText.set(qn("xml:space"), "preserve")
     instrText.text = 'TOC \\o "1-3" \\h \\z \\u'
 
-    fldChar2 = OxmlElement('w:fldChar')
-    fldChar2.set(qn('w:fldCharType'), 'separate')
+    fldChar2 = OxmlElement("w:fldChar")
+    fldChar2.set(qn("w:fldCharType"), "separate")
 
-    t_placeholder = OxmlElement('w:t')
+    t_placeholder = OxmlElement("w:t")
     t_placeholder.text = "[Klik kanan di Microsoft Word lalu pilih 'Update Field' untuk memperbarui Daftar Isi otomatis]"
 
-    fldChar3 = OxmlElement('w:fldChar')
-    fldChar3.set(qn('w:fldCharType'), 'end')
+    fldChar3 = OxmlElement("w:fldChar")
+    fldChar3.set(qn("w:fldCharType"), "end")
 
     run_el.append(fldChar1)
     run_el.append(instrText)
@@ -313,7 +373,7 @@ def rapihin_dokumen(
         first_p.paragraph_format.page_break_before = True
 
     if pakai_nomor_halaman:
-        tambah_nomor_halaman(doc, font_nama=font_nama, font_size=max(10, font_isi - 1))
+        terapkan_nomor_halaman_romawi_dan_angka(doc, font_nama=font_nama, font_size=max(10, font_isi - 1))
 
     doc.save(output_path)
     print(f"Selesai! File rapi tersimpan di: {output_path}")
