@@ -53,8 +53,13 @@ def hapus_file_aman(paths: list):
 def parse_instruksi_khusus(teks: str) -> dict:
     ins = (teks or "").lower()
     return {
-        "nomor_halaman": any(k in ins for k in ["nomor halaman", "page number", "penomoran halaman", "no halaman", "romawi"]),
-        "daftar_isi": any(k in ins for k in ["daftar isi", "toc", "table of contents"]),
+        "nomor_halaman": any(k in ins for k in [
+            "nomor halaman", "no halaman", "no hlaman", "no hlm", "halaman",
+            "page number", "penomoran", "romawi", "footer"
+        ]),
+        "daftar_isi": any(k in ins for k in [
+            "daftar isi", "dafar isi", "toc", "table of contents"
+        ]),
         "daftar_pustaka": True if not ins else ("daftar pustaka" in ins or "hanging" in ins or "referensi" in ins or True),
         "kapital_ejaan": True if not ins else ("kapital" in ins or "ejaan" in ins or "huruf besar" in ins or True),
     }
@@ -68,6 +73,7 @@ def proses_instruksi_dengan_gemini(instruksi: str, aturan_dasar: dict) -> tuple[
 
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     if not api_key:
+        print("[DEBUG] GEMINI_API_KEY kosong, pakai parser manual.")
         return opsi, aturan_dasar
 
     prompt = f"""
@@ -206,6 +212,7 @@ async def proses_dokumen(
                 pass
 
         opsi_tambahan, aturan = proses_instruksi_dengan_gemini(instruksi_khusus, aturan)
+        print(f"[DEBUG] instruksi_khusus='{instruksi_khusus}' | opsi_tambahan={opsi_tambahan}")
 
         rapihin_dokumen(
             input_path=input_path,
