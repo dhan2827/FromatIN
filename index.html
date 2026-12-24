@@ -201,44 +201,8 @@
                 </div>
 
                 <p class="text-[11px] sm:text-xs text-textMuted mt-1.5">
-                  Kalau nggak punya file panduan, kosongkan saja — otomatis pakai <strong>Pengaturan Standar</strong> di sebelah.
+                  Kalau nggak punya file panduan, kosongkan saja — otomatis pakai <strong>Pengaturan Format</strong> di sebelah.
                 </p>
-              </div>
-
-              <!-- Instruksi Khusus (Opsional) -->
-              <div class="pt-1">
-                <div class="flex items-center justify-between mb-1.5">
-                  <label for="instruksi_khusus" class="text-xs sm:text-sm font-semibold text-textMain">
-                    3. Instruksi Khusus (Opsional)
-                  </label>
-                  <span class="text-[11px] font-medium text-textMuted">Bisa dikosongkan</span>
-                </div>
-                <textarea
-                  id="instruksi_khusus"
-                  name="instruksi_khusus"
-                  rows="2"
-                  placeholder="Contoh: Buatkan nomor halaman di tengah bawah, siapkan daftar isi otomatis, rapikan daftar pustaka..."
-                  class="w-full bg-bgBase/70 border border-borderLight rounded-xl px-3 py-2 text-xs sm:text-sm text-textMain placeholder:text-textMuted/70 focus:outline-none focus:bg-surface focus:border-accent transition-colors resize-none"
-                ></textarea>
-                <!-- Quick tags biar user tinggal klik -->
-                <div class="flex flex-wrap gap-1.5 mt-2">
-                  <button type="button" onclick="tambahInstruksi('Buatkan nomor halaman')"
-                    class="text-[11px] px-2.5 py-1 rounded-full bg-accentSoft text-accent hover:bg-accent hover:text-white transition-colors">
-                    + Nomor halaman
-                  </button>
-                  <button type="button" onclick="tambahInstruksi('Siapkan Daftar Isi otomatis')"
-                    class="text-[11px] px-2.5 py-1 rounded-full bg-accentSoft text-accent hover:bg-accent hover:text-white transition-colors">
-                    + Daftar isi otomatis
-                  </button>
-                  <button type="button" onclick="tambahInstruksi('Rapikan daftar pustaka (hanging indent)')"
-                    class="text-[11px] px-2.5 py-1 rounded-full bg-accentSoft text-accent hover:bg-accent hover:text-white transition-colors">
-                    + Daftar pustaka
-                  </button>
-                  <button type="button" onclick="tambahInstruksi('Perbaiki ejaan &amp; kapitalisasi')"
-                    class="text-[11px] px-2.5 py-1 rounded-full bg-accentSoft text-accent hover:bg-accent hover:text-white transition-colors">
-                    + Cek ejaan &amp; kapital
-                  </button>
-                </div>
               </div>
             </div>
 
@@ -322,7 +286,7 @@
                 <span class="mt-0.5 w-5 h-5 rounded-full bg-accentSoft text-accent flex items-center justify-center shrink-0">
                   <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                 </span>
-                <span>Langsung siap dipakai bikin <strong>Daftar Isi otomatis</strong></span>
+                <span>Langsung siap dipakai bikin <strong>Daftar Isi otomatis</strong> di Word</span>
               </li>
               <li class="flex items-start gap-2.5 text-xs sm:text-sm text-textMain">
                 <span class="mt-0.5 w-5 h-5 rounded-full bg-accentSoft text-accent flex items-center justify-center shrink-0">
@@ -355,7 +319,7 @@
             <div>
               <h3 class="text-base sm:text-lg font-bold text-textMain">Dokumen Kamu Sudah Siap!</h3>
               <p class="text-xs sm:text-sm text-textMuted mt-0.5">
-                Cek dulu pratinjau isinya di bawah sebelum mengunduh, atau proses ulang kalau mau ubah instruksi.
+                Cek dulu pratinjau isinya di bawah sebelum mengunduh, atau proses ulang kalau mau ubah pengaturan format.
               </p>
             </div>
           </div>
@@ -369,10 +333,6 @@
               </svg>
               Unduh Hasil
             </a>
-            <button type="button" onclick="prosesUlang()"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-accentSoft hover:bg-accent/15 text-accent text-xs sm:text-sm font-semibold transition-colors">
-              Proses Ulang
-            </button>
             <button type="button" onclick="hapusHasil()"
               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-600 text-xs sm:text-sm font-semibold transition-colors">
               Hapus
@@ -394,11 +354,6 @@
             <div class="text-[11px] font-medium text-textMuted mb-0.5">Format Diterapkan</div>
             <div id="hasil-ringkasan" class="font-semibold text-textMain truncate">-</div>
           </div>
-        </div>
-
-        <div id="hasil-instruksi-wrap" class="hidden mt-3 bg-accentSoft/60 border border-accent/15 rounded-xl p-3 text-xs text-textMain">
-          <span class="font-semibold text-accent">Instruksi Khusus:</span>
-          <span id="hasil-instruksi-text"></span>
         </div>
 
         <!-- Pratinjau Isi Dokumen Asli (Mirip Kertas Word) -->
@@ -589,9 +544,8 @@
     </div>
   </div>
 
-  <!-- Interaksi Dropzone, Preview File, Pembacaan Panduan PDF, Instruksi Khusus, Preview Hasil, Loading & Clean URL -->
+  <!-- Interaksi Dropzone, Preview File, Pembacaan Panduan PDF, Preview Hasil, Loading & Clean URL -->
   <script>
-    // Bersihkan buntut #mulai, #fitur, dll dari address bar saat link diklik
     document.querySelectorAll('a[href^="#"]').forEach(link => {
       link.addEventListener('click', function (e) {
         const target = document.querySelector(this.getAttribute('href'));
@@ -603,7 +557,6 @@
       });
     });
 
-    // Kalau user keburu masuk lewat URL ber-#hash, bersihkan juga
     if (window.location.hash) {
       history.replaceState(null, '', window.location.pathname);
     }
@@ -652,8 +605,22 @@
     let aturanAktif = {
       kertas: { lebar_cm: 21.0, tinggi_cm: 29.7 },
       margin_cm: { top: 4.0, bottom: 3.0, left: 4.0, right: 3.0 },
-      tipografi: { font_utama: "Times New Roman", ukuran_font_isi_pt: 12, perataan_isi: "justify" },
-      spasi_dan_jarak: { spasi_isi: 1.5, spasi_judul_bab_dan_subbab: 1.0, indent_paragraf_cm: 1.27 },
+      tipografi: {
+        font_utama: "Times New Roman",
+        ukuran_font_isi_pt: 12,
+        ukuran_font_bab_pt: 14,
+        ukuran_font_subbab_pt: 12,
+        ukuran_font_caption_pt: 10,
+        ukuran_font_tabel_pt: 10,
+        perataan_isi: "justify"
+      },
+      spasi_dan_jarak: {
+        spasi_isi: 1.5,
+        spasi_judul_bab_dan_subbab: 1.0,
+        spasi_tabel: 1.0,
+        jarak_bab_ke_subbab_pt: 18,
+        indent_paragraf_cm: 1.27
+      },
       judul_bab_dan_subbab: { bab_posisi: "center" }
     };
 
@@ -700,22 +667,6 @@
 
     let hasilBlobUrl = null;
 
-    function tambahInstruksi(teks) {
-      const ta = document.getElementById('instruksi_khusus');
-      const current = ta.value.trim();
-      if (!current) {
-        ta.value = teks;
-      } else if (!current.toLowerCase().includes(teks.toLowerCase())) {
-        ta.value = current + ', ' + teks;
-      }
-      ta.focus();
-    }
-
-    function prosesUlang() {
-      document.getElementById('mulai').scrollIntoView({ behavior: 'smooth' });
-      document.getElementById('instruksi_khusus').focus();
-    }
-
     function hapusHasil() {
       if (hasilBlobUrl) {
         URL.revokeObjectURL(hasilBlobUrl);
@@ -724,11 +675,9 @@
       document.getElementById('hasil-preview').classList.add('hidden');
       document.getElementById('docx-viewer-container').innerHTML = '';
       hapusFile('docx');
-      document.getElementById('instruksi_khusus').value = '';
       document.getElementById('mulai').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // Submit pakai fetch biar muncul loading bertahap + pratinjau isi kertas Word
     document.getElementById('uploadForm').addEventListener('submit', async (e) => {
       e.preventDefault();
 
@@ -767,7 +716,7 @@
       stepText.textContent = 'Membaca isi dokumen Word kamu...';
 
       const t1 = setTimeout(() => { bar.style.width = '50%'; stepText.textContent = 'Merapikan margin, font & spasi...'; }, 600);
-      const t2 = setTimeout(() => { bar.style.width = '80%'; stepText.textContent = 'Menata judul bab, subbab & instruksi khusus...'; }, 1250);
+      const t2 = setTimeout(() => { bar.style.width = '80%'; stepText.textContent = 'Menata judul bab, subbab & tabel...'; }, 1250);
       const startTime = Date.now();
 
       try {
@@ -776,7 +725,6 @@
 
         const blob = await res.blob();
 
-        // Tahan minimal 1.9 detik biar animasi loading kelihatan mulus & nggak kaget instan
         const elapsed = Date.now() - startTime;
         if (elapsed < 1900) {
           await new Promise(r => setTimeout(r, 1900 - elapsed));
@@ -802,16 +750,6 @@
         document.getElementById('hasil-ringkasan').textContent =
           `${aturanAktif.tipografi.font_utama} ${aturanAktif.tipografi.ukuran_font_isi_pt}pt • Spasi ${aturanAktif.spasi_dan_jarak.spasi_isi}`;
 
-        const instruksi = document.getElementById('instruksi_khusus').value.trim();
-        const wrap = document.getElementById('hasil-instruksi-wrap');
-        if (instruksi) {
-          document.getElementById('hasil-instruksi-text').textContent = instruksi;
-          wrap.classList.remove('hidden');
-        } else {
-          wrap.classList.add('hidden');
-        }
-
-        // Render isi file .docx ke dalam box pratinjau
         const viewer = document.getElementById('docx-viewer-container');
         viewer.innerHTML = '';
         if (window.docx && window.docx.renderAsync) {
